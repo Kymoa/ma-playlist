@@ -1,0 +1,106 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Ma playlist</title>
+<style>
+:root{--papier:#f4f4f1;--encre:#141416;--gris:#5d5d63;--trait:#cfcfc9;--tampon:#c4161c;--survol:#e7e7e2}
+*{box-sizing:border-box}
+body{margin:0;background:var(--papier);color:var(--encre);font:16px/1.35 system-ui,"Segoe UI",sans-serif}
+main{max-width:40rem;margin:auto;padding:2rem 1rem 6rem}
+h1{font:900 clamp(2.5rem,11vw,4rem)/.95 "Arial Black",Impact,system-ui,sans-serif;margin:0;letter-spacing:-.03em}
+p{color:var(--gris);margin:.6rem 0 1.25rem}
+input{width:100%;font:inherit;padding:.75rem;border:2px solid var(--encre);background:#fff;color:inherit}
+ol{list-style:none;margin:1rem 0 0;padding:0;border-top:3px solid var(--encre)}
+li{border-bottom:1px solid var(--trait)}
+button{position:relative;display:flex;align-items:center;gap:.75rem;width:100%;min-height:70px;padding:.5rem .25rem;border:0;background:none;font:inherit;color:inherit;text-align:left;cursor:pointer}
+button:hover{background:var(--survol)}
+:focus-visible{outline:3px solid var(--tampon);outline-offset:-3px}
+.n{width:1.75rem;flex:none;text-align:right;color:var(--gris);font-variant-numeric:tabular-nums}
+img,.vide{width:96px;height:54px;flex:none;object-fit:cover;background:var(--trait)}
+.vide{display:grid;place-items:center;font-weight:700}
+.txt{display:flex;flex-direction:column;min-width:0;overflow-wrap:anywhere}
+small{color:var(--gris);font-size:.85rem}
+button.ok::after{content:"COPIÉ";position:absolute;left:3rem;top:50%;transform:translateY(-50%) rotate(-8deg);padding:.2rem .6rem;border:3px solid var(--tampon);color:var(--tampon);background:var(--papier);font-weight:900;letter-spacing:.08em}
+#etat{position:fixed;left:50%;bottom:1rem;transform:translateX(-50%);width:max-content;max-width:calc(100% - 2rem);background:var(--encre);color:#fff;padding:.7rem 1rem;overflow-wrap:anywhere}
+#etat:empty{display:none}
+</style>
+</head>
+<body>
+<main>
+<h1>Ma playlist</h1>
+<p>43 morceaux. Appuie sur un titre pour copier son lien YouTube.</p>
+<input type="search" id="q" placeholder="Chercher un titre ou un artiste" aria-label="Chercher un titre ou un artiste">
+<ol>
+<li><button type="button" data-url="https://youtu.be/XcE2AVNWXK4"><span class="n">1</span><img src="https://i.ytimg.com/vi/XcE2AVNWXK4/mqdefault.jpg" alt="" width="96" height="54" loading="lazy"><span class="txt"><strong>Père de l'humanité</strong><small>Isagi Yoichi</small></span></button></li>
+<li><button type="button" data-url="https://youtu.be/9bZpt9jxrr8"><span class="n">2</span><img src="https://i.ytimg.com/vi/9bZpt9jxrr8/mqdefault.jpg" alt="" width="96" height="54" loading="lazy"><span class="txt"><strong>Les Nuages Rouges</strong><small>Taekumo</small></span></button></li>
+<li><button type="button" data-url="https://youtu.be/syq_F7Tp4L8"><span class="n">3</span><img src="https://i.ytimg.com/vi/syq_F7Tp4L8/mqdefault.jpg" alt="" width="96" height="54" loading="lazy"><span class="txt"><strong>LUNE SANGLANTE</strong><small>Studio SCO</small></span></button></li>
+<li><button type="button" data-url="https://youtu.be/bDaJUDFL3DA"><span class="n">4</span><img src="https://i.ytimg.com/vi/bDaJUDFL3DA/mqdefault.jpg" alt="" width="96" height="54" loading="lazy"><span class="txt"><strong>Le dieu du soleil</strong><small>Isagi Yoichi</small></span></button></li>
+<li><button type="button" data-url="https://youtu.be/_LDSMigIUhw"><span class="n">5</span><img src="https://i.ytimg.com/vi/_LDSMigIUhw/mqdefault.jpg" alt="" width="96" height="54" loading="lazy"><span class="txt"><strong>AZA BANDIT BROTHERS | AMV</strong><small>LUATSUIA</small></span></button></li>
+<li><button type="button" data-url="https://youtu.be/NwhaUi00tWw"><span class="n">6</span><img src="https://i.ytimg.com/vi/NwhaUi00tWw/mqdefault.jpg" alt="" width="96" height="54" loading="lazy"><span class="txt"><strong>Larmes d'un Démon</strong><small>Taekumo</small></span></button></li>
+<li><button type="button" data-url="https://youtu.be/OalJ-zSKW-4"><span class="n">7</span><img src="https://i.ytimg.com/vi/OalJ-zSKW-4/mqdefault.jpg" alt="" width="96" height="54" loading="lazy"><span class="txt"><strong>Donjon de glace</strong><small>i.a.family.song</small></span></button></li>
+<li><button type="button" data-url="https://youtu.be/XcgCVfTIVsc"><span class="n">8</span><img src="https://i.ytimg.com/vi/XcgCVfTIVsc/mqdefault.jpg" alt="" width="96" height="54" loading="lazy"><span class="txt"><strong>Le prince du Chaos</strong><small>Isagi Yoichi</small></span></button></li>
+<li><button type="button" data-url="https://youtu.be/4xxd8f0mwUc"><span class="n">9</span><img src="https://i.ytimg.com/vi/4xxd8f0mwUc/mqdefault.jpg" alt="" width="96" height="54" loading="lazy"><span class="txt"><strong>INSTINCT PRIMAL</strong><small>Studio SCO</small></span></button></li>
+<li><button type="button" data-url="https://youtu.be/ZlF-3HS3VKg"><span class="n">10</span><img src="https://i.ytimg.com/vi/ZlF-3HS3VKg/mqdefault.jpg" alt="" width="96" height="54" loading="lazy"><span class="txt"><strong>LA LOI DE CHOSO</strong><small>Taekumo</small></span></button></li>
+<li><button type="button" data-url="https://youtu.be/jZRQSkcmV4o"><span class="n">11</span><img src="https://i.ytimg.com/vi/jZRQSkcmV4o/mqdefault.jpg" alt="" width="96" height="54" loading="lazy"><span class="txt"><strong>Frères de sang</strong><small>Isagi Yoichi</small></span></button></li>
+<li><button type="button" data-url="https://youtu.be/ZVget9yMNRM"><span class="n">12</span><img src="https://i.ytimg.com/vi/ZVget9yMNRM/mqdefault.jpg" alt="" width="96" height="54" loading="lazy"><span class="txt"><strong>DERNIER RUN</strong><small>Studio SCO</small></span></button></li>
+<li><button type="button" data-url="https://youtu.be/WMslGh0UafM"><span class="n">13</span><img src="https://i.ytimg.com/vi/WMslGh0UafM/mqdefault.jpg" alt="" width="96" height="54" loading="lazy"><span class="txt"><strong>Bienvenue Aux Enfers</strong><small>Hinfiney</small></span></button></li>
+<li><button type="button" data-url="https://youtu.be/WWzqZZQ4hMs"><span class="n">14</span><img src="https://i.ytimg.com/vi/WWzqZZQ4hMs/mqdefault.jpg" alt="" width="96" height="54" loading="lazy"><span class="txt"><strong>AU DELÀ DES MURS</strong><small>Studio SCO</small></span></button></li>
+<li><button type="button" data-url="https://youtu.be/BQPYtbq0jIg"><span class="n">15</span><img src="https://i.ytimg.com/vi/BQPYtbq0jIg/mqdefault.jpg" alt="" width="96" height="54" loading="lazy"><span class="txt"><strong>ANGE ASSASSIN</strong><small>Studio SCO</small></span></button></li>
+<li><button type="button" data-url="https://youtu.be/xTmmwcR-E_g"><span class="n">16</span><img src="https://i.ytimg.com/vi/xTmmwcR-E_g/mqdefault.jpg" alt="" width="96" height="54" loading="lazy"><span class="txt"><strong>FLÉAU DIVIN</strong><small>Studio SCO</small></span></button></li>
+<li><button type="button" data-url="https://youtu.be/OwBqQwn5RAI"><span class="n">17</span><img src="https://i.ytimg.com/vi/OwBqQwn5RAI/mqdefault.jpg" alt="" width="96" height="54" loading="lazy"><span class="txt"><strong>Le lien éternel</strong><small>i.a.family.song</small></span></button></li>
+<li><button type="button" data-url="https://youtu.be/DtJ0-t2FjnI"><span class="n">18</span><img src="https://i.ytimg.com/vi/DtJ0-t2FjnI/mqdefault.jpg" alt="" width="96" height="54" loading="lazy"><span class="txt"><strong>Le roi des enfers</strong><small>Isagi Yoichi</small></span></button></li>
+<li><button type="button" data-url="https://youtu.be/HSo2AfkWrjA"><span class="n">19</span><img src="https://i.ytimg.com/vi/HSo2AfkWrjA/mqdefault.jpg" alt="" width="96" height="54" loading="lazy"><span class="txt"><strong>Roi du sixième ciel</strong><small>Isagi Yoichi</small></span></button></li>
+<li><button type="button" data-url="https://youtu.be/dClhKA8jios"><span class="n">20</span><img src="https://i.ytimg.com/vi/dClhKA8jios/mqdefault.jpg" alt="" width="96" height="54" loading="lazy"><span class="txt"><strong>CHEVALIER DES OMBRES</strong><small>Studio SCO</small></span></button></li>
+<li><button type="button" data-url="https://youtu.be/_QAFo7Jcyh4"><span class="n">21</span><img src="https://i.ytimg.com/vi/_QAFo7Jcyh4/mqdefault.jpg" alt="" width="96" height="54" loading="lazy"><span class="txt"><strong>DEUX ÂMES</strong><small>Studio SCO</small></span></button></li>
+<li><button type="button" data-url="https://youtu.be/kTW9-Kz0s0w"><span class="n">22</span><img src="https://i.ytimg.com/vi/kTW9-Kz0s0w/mqdefault.jpg" alt="" width="96" height="54" loading="lazy"><span class="txt"><strong>L'éventreur de Londre</strong><small>Isagi Yoichi</small></span></button></li>
+<li><button type="button" data-url="https://youtu.be/pZRQtUKefJw"><span class="n">23</span><img src="https://i.ytimg.com/vi/pZRQtUKefJw/mqdefault.jpg" alt="" width="96" height="54" loading="lazy"><span class="txt"><strong>9 COEURS SOUS SCELLÉS</strong><small>Taekumo</small></span></button></li>
+<li><button type="button" data-url="https://youtu.be/5j3FSHLx6xc"><span class="n">24</span><img src="https://i.ytimg.com/vi/5j3FSHLx6xc/mqdefault.jpg" alt="" width="96" height="54" loading="lazy"><span class="txt"><strong>LVL UP</strong><small>Studio SCO</small></span></button></li>
+<li><button type="button" data-url="https://youtu.be/CurnWijnEAk"><span class="n">25</span><img src="https://i.ytimg.com/vi/CurnWijnEAk/mqdefault.jpg" alt="" width="96" height="54" loading="lazy"><span class="txt"><strong>Un Monde Nouveau</strong><small>Taekumo</small></span></button></li>
+<li><button type="button" data-url="https://youtu.be/VRwl_9O3yH8"><span class="n">26</span><img src="https://i.ytimg.com/vi/VRwl_9O3yH8/mqdefault.jpg" alt="" width="96" height="54" loading="lazy"><span class="txt"><strong>Né de la haine</strong><small>i.a.family.song</small></span></button></li>
+<li><button type="button" data-url="https://youtu.be/f0r-50PvebM"><span class="n">27</span><img src="https://i.ytimg.com/vi/f0r-50PvebM/mqdefault.jpg" alt="" width="96" height="54" loading="lazy"><span class="txt"><strong>Malédiction suprême</strong><small>Isagi Yoichi</small></span></button></li>
+<li><button type="button" data-url="https://www.youtube.com/results?search_query=Sourire%20du%20chaos%20MuzanGang"><span class="n">28</span><span class="vide" aria-hidden="true">?</span><span class="txt"><strong>Sourire du chaos</strong><small>MuzanGang · vidéo introuvable, copie une recherche</small></span></button></li>
+<li><button type="button" data-url="https://youtu.be/DzEGovmqDK8"><span class="n">29</span><img src="https://i.ytimg.com/vi/DzEGovmqDK8/mqdefault.jpg" alt="" width="96" height="54" loading="lazy"><span class="txt"><strong>La malédiction des jumelles</strong><small>i.a.family.song</small></span></button></li>
+<li><button type="button" data-url="https://youtu.be/ES0XrsQnpwo"><span class="n">30</span><img src="https://i.ytimg.com/vi/ES0XrsQnpwo/mqdefault.jpg" alt="" width="96" height="54" loading="lazy"><span class="txt"><strong>Lune Argenté</strong><small>Taekumo</small></span></button></li>
+<li><button type="button" data-url="https://youtu.be/3WrL1eUW_eE"><span class="n">31</span><img src="https://i.ytimg.com/vi/3WrL1eUW_eE/mqdefault.jpg" alt="" width="96" height="54" loading="lazy"><span class="txt"><strong>REFAIRE LE MONDE</strong><small>Studio SCO</small></span></button></li>
+<li><button type="button" data-url="https://youtu.be/tQaMb1n3J_w"><span class="n">32</span><img src="https://i.ytimg.com/vi/tQaMb1n3J_w/mqdefault.jpg" alt="" width="96" height="54" loading="lazy"><span class="txt"><strong>POINT DE VUE</strong><small>Studio SCO</small></span></button></li>
+<li><button type="button" data-url="https://youtu.be/CI_IXlAfan8"><span class="n">33</span><img src="https://i.ytimg.com/vi/CI_IXlAfan8/mqdefault.jpg" alt="" width="96" height="54" loading="lazy"><span class="txt"><strong>Pommes et Mort</strong><small>LoloJuste Anime</small></span></button></li>
+<li><button type="button" data-url="https://youtu.be/l2RhDefQK7s"><span class="n">34</span><img src="https://i.ytimg.com/vi/l2RhDefQK7s/mqdefault.jpg" alt="" width="96" height="54" loading="lazy"><span class="txt"><strong>La danse de Shiva</strong><small>Hinfiney</small></span></button></li>
+<li><button type="button" data-url="https://youtu.be/QwqvcEU5ahM"><span class="n">35</span><img src="https://i.ytimg.com/vi/QwqvcEU5ahM/mqdefault.jpg" alt="" width="96" height="54" loading="lazy"><span class="txt"><strong>FILS DE THORS</strong><small>Studio SCO</small></span></button></li>
+<li><button type="button" data-url="https://youtu.be/cuIuKbbqJzM"><span class="n">36</span><img src="https://i.ytimg.com/vi/cuIuKbbqJzM/mqdefault.jpg" alt="" width="96" height="54" loading="lazy"><span class="txt"><strong>Saumon</strong><small>Taekumo</small></span></button></li>
+<li><button type="button" data-url="https://youtu.be/PIqH0yh-jxQ"><span class="n">37</span><img src="https://i.ytimg.com/vi/PIqH0yh-jxQ/mqdefault.jpg" alt="" width="96" height="54" loading="lazy"><span class="txt"><strong>Le maître des vagues</strong><small>Isagi Yoichi</small></span></button></li>
+<li><button type="button" data-url="https://youtu.be/OVUsxbHW33c"><span class="n">38</span><img src="https://i.ytimg.com/vi/OVUsxbHW33c/mqdefault.jpg" alt="" width="96" height="54" loading="lazy"><span class="txt"><strong>DUEL</strong><small>Studio SCO</small></span></button></li>
+<li><button type="button" data-url="https://youtu.be/bArviDLPv4A"><span class="n">39</span><img src="https://i.ytimg.com/vi/bArviDLPv4A/mqdefault.jpg" alt="" width="96" height="54" loading="lazy"><span class="txt"><strong>Le poids de l'âme</strong><small>Isagi Yoichi</small></span></button></li>
+<li><button type="button" data-url="https://youtu.be/BhIN_g3l70k"><span class="n">40</span><img src="https://i.ytimg.com/vi/BhIN_g3l70k/mqdefault.jpg" alt="" width="96" height="54" loading="lazy"><span class="txt"><strong>AMOUR MAUDIT</strong><small>Studio SCO</small></span></button></li>
+<li><button type="button" data-url="https://youtu.be/aidD-zKVdMc"><span class="n">41</span><img src="https://i.ytimg.com/vi/aidD-zKVdMc/mqdefault.jpg" alt="" width="96" height="54" loading="lazy"><span class="txt"><strong>Rika ma reine des fléaux</strong><small>i.a.family.song</small></span></button></li>
+<li><button type="button" data-url="https://youtu.be/7tIrNYBDMcU"><span class="n">42</span><img src="https://i.ytimg.com/vi/7tIrNYBDMcU/mqdefault.jpg" alt="" width="96" height="54" loading="lazy"><span class="txt"><strong>Le dieu du malheur</strong><small>Isagi Yoichi</small></span></button></li>
+<li><button type="button" data-url="https://youtu.be/n7g0QHxBkog"><span class="n">43</span><img src="https://i.ytimg.com/vi/n7g0QHxBkog/mqdefault.jpg" alt="" width="96" height="54" loading="lazy"><span class="txt"><strong>NOIR ET BLANC</strong><small>Dody Noctis</small></span></button></li>
+</ol>
+<p id="rien" hidden>Aucun morceau ne correspond.</p>
+</main>
+<div id="etat" role="status"></div>
+<script>
+const etat=document.getElementById("etat");let timer,dernier;
+async function copier(texte){
+  try{await navigator.clipboard.writeText(texte);return true}catch{
+    const z=document.createElement("textarea");z.value=texte;document.body.append(z);z.select();
+    const ok=document.execCommand("copy");z.remove();return ok}
+}
+document.querySelector("ol").addEventListener("click",async e=>{
+  const b=e.target.closest("button");if(!b)return;
+  const ok=await copier(b.dataset.url);
+  dernier?.classList.remove("ok");clearTimeout(timer);
+  if(ok){b.classList.add("ok");dernier=b}
+  etat.textContent=ok?"Lien copié : "+b.dataset.url:"Copie impossible. Voici le lien : "+b.dataset.url;
+  timer=setTimeout(()=>{b.classList.remove("ok");etat.textContent=""},ok?2500:10000);
+});
+const net=s=>s.normalize("NFD").replace(/\p{M}/gu,"").toLowerCase();
+document.getElementById("q").addEventListener("input",e=>{
+  const q=net(e.target.value);let n=0;
+  for(const li of document.querySelectorAll("li")){li.hidden=!net(li.querySelector(".txt").textContent).includes(q);if(!li.hidden)n++}
+  document.getElementById("rien").hidden=n>0;
+});
+</script>
+</body>
+</html>
